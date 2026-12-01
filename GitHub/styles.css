@@ -17,7 +17,7 @@ body {
 }
 
 header {
-  background: #2f4858;
+  background: #23282b;
   color: #fff;
   text-align: center;
     /* Espacio interior: 40px arriba/abajo y 20px a los lados */
@@ -60,7 +60,7 @@ main {
 /* Esquinas redondeadas */
   padding: 18px 20px;
   border-radius: 8px;
-  border-left: 5px solid #33658a;
+  border-left: 5px solid #23282b;
  /* Quita el subrayado del enlace */
   text-decoration: none;
  /* El texto hereda el color normal en vez del azul de los enlaces */
