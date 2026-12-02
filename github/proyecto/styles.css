@@ -1,0 +1,214 @@
+:root {
+  --alto-cabecera: 64px;
+  --alto-pie: 48px;
+  --ancho-menu: 240px;
+  --color-texto: #1f2933;
+  --color-fondo: #f5f7fa;
+  --color-borde: #3e4c59;
+  --color-cabecera: #243b53;
+  --color-acento: #2f80ed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  font-family: system-ui, sans-serif;
+  color: white;
+  background: black;
+  /* Espacio para que la cabecera y el pie fijos no tapen el contenido */
+  padding-top: var(--alto-cabecera);
+  padding-bottom: var(--alto-pie);
+}
+
+/* ---------- Cabecera fija ---------- */
+.cabecera {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--alto-cabecera);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  background: blueviolet;
+  color: white;
+  z-index: 10;
+}
+
+.cabecera h1 {
+  margin: 0 auto;
+  font-size: 1.25rem;
+}
+
+/* ---------- Pie fijo con degradado lineal ---------- */
+.pie-fijo {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--alto-pie);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #243b53, #2f80ed, #56ccf2);
+  color: #fff;
+  z-index: 10;
+}
+
+.pie-fijo p {
+  margin: 0 auto;
+}
+
+/* ---------- Menú de navegación izquierdo ---------- */
+.menu {
+  position: fixed;
+  top: var(--alto-cabecera);
+  bottom: var(--alto-pie);
+  left: 0;
+  width: var(--ancho-menu);
+  padding: 1.25rem 0;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 2px solid var(--color-borde);
+}
+
+.menu__titulo {
+  margin: 0 0 1rem;
+  padding: 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.menu__lista {
+  margin: 0;
+  padding: 0 1rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;               /* separación entre botones */
+}
+
+.menu__lista a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: red;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  background: black;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--color-borde);   /* da relieve de botón */
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+
+/* Al pasar el ratón (o enfocar con teclado): se remarca */
+.menu__lista a:hover,
+.menu__lista a:focus-visible {
+  background: var(--color-acento);
+  color: #fff;
+  border-color: var(--color-cabecera);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+/* Al hacer clic: el botón se hunde */
+.menu__lista a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-borde);
+}
+
+.menu__lista a:focus-visible {
+  outline: 3px solid var(--color-cabecera);
+  outline-offset: 2px;
+}
+
+/* ---------- Zona central: tres contenedores en horizontal ---------- */
+.principal {
+  margin-left: var(--ancho-menu);
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.caja_1 {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  background: black;
+  color: white;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.caja_2{
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    background: black;
+    color: white;
+    border: 2px solid var(--color-borde);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.caja_3 {
+ flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  background: black;
+  color: white;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.caja__pie {
+  padding: 0.75rem 1.25rem;
+  border-top: 2px solid var(--color-borde);
+  background: white;
+  color: black;
+  font-size: 0.9rem;
+  margin: 0 auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  /* El menú pasa a ir arriba, dentro del flujo normal */
+  .menu {
+    position: static;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 2px solid var(--color-borde);
+  }
+
+  .principal {
+    margin-left: 0;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__lista a {
+    transition: none;
+  }
+
+  .menu__lista a:hover,
+  .menu__lista a:focus-visible,
+  .menu__lista a:active {
+    transform: none;
+  }
+}
